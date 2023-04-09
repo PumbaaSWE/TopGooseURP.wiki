@@ -16,8 +16,9 @@ Vector3 tVel; // The targets current velocity, (initial velocity or v0)
 Vector3 pPos; // The current position of the projectile (can be bullet spawn location)
 float pSpeed; // Speed of the projectile
 
-if(TargetingMath.ComputeImpact(tPos, tVel, pPos, pSpeed, out Vector3 location, out float tti)){ //returns true if an impact location can be found
+//returns true if an impact location can be found
+if(TargetingMath.ComputeImpact(tPos, tVel, pPos, pSpeed, out Vector3 location, out float tti)){ 
     //location is the Vector3 in world space where impact/collision will occur.
-    //tti is Time To Impact in seconds.
+    //tti is Time To Impact in seconds. use _ if not needed
 }
 ```
