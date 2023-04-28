@@ -34,7 +34,7 @@ Then to compute the angle of attack we do some simple trigonometry on the local 
 ### Thrust
 Is produced by the engine and pushes the aircraft forward, perhaps the most simple to implement. We want some control over how much thrust so we will have a throttle input to modify the thrust. This will be a normalized value between 0 and 1, set by the pilot, and multiplied with a max thrust variable set in the game engine. We’ll say max thrust is in newton even though game engines do not always specify SI units they often have the same relations.
 
-### Lift:
+### Lift
 Is a force perpendicular to the airflow, and depends on the size of the wing. Oftentimes a lift coefficient is used to quantify this and used in a formula to compute the lift force. The coefficient is not really a constant and is based on multiple factors. In this simplified model it will only depend on the angle of attack as it can easily be described with a curve and is easy to tweak.
 
 The formula for lift using a lift coefficient looks like this:
@@ -78,12 +78,12 @@ $$ v_t = \sqrt{ 2 m a \over \rho A C_d} $$
 where
 * $v_t$ is terminal velocity
 * $m$ is mass in kg
-* $a$ is acceleration in m/s2
+* $a$ is acceleration in $m/s^2$
 * $\rho$ is the mass density of the fluid
 * $A$ is reference area
 * $C_d$ is drag coefficient
 
-As mentioned before $A$ is bundled together in a drag power vector and if we keep the forward drag as one and the others as multiples of that we can assume it’s one. 
+As mentioned before $\rho A$ is bundled together in a drag power vector and if we keep the forward drag as one and the others as multiples of that we can assume it’s one. 
 $v_t$ is known as our soft speed limit, mass of the aircraft is also known.
 We do not know acceleration, only the max thrust in newtons.
 
@@ -122,10 +122,10 @@ First angular drag is perpendicular to rotational direction of the aircraft, lik
 
 To compute rotational force, properly called torque, we need to do a lot of simplifications as it is related to frictional force of the surfaces and other crap we’ll just ignore all of that and use a very simplified model base only on our angular drag power vector and the rotational speed of the aircraft. 
 
-$$ F_{av} = \lvert a_v \lvert ^2 *- \hat{ a_v }  $$
+$$F_{av} = \lvert a_v \lvert ^2 *- \hat{ a }_v $$
 
 where
-$a_v$ is the local angular velocity of the body and $\hat{ a_v }$ is the same but normalized.
+$a_v$ is the local angular velocity of the body and $\hat{a_v}$ is the same but normalized.
 The resulting vector $F_{av}$ is then blended with the angular drag power vector with element wise multiplication and applied to the rigidbody as rotational acceleration.
 
 The second part of angular drag, if one wishes, is the fact that certain parts of the aircraft are less “draggy” than others making it point in a certain direction when falling. 
@@ -152,4 +152,10 @@ We do this because applying forces around the rigidbody depending on where the s
 ### Game loop
 
 All calls are done in fixed update as we deal with physics. A delta time is used where appropriate in case we decide to run on different tick rate. There is some issues with this flight model and the fact that the delta time might be large and that will cause jittery movement as forces oscillate. One frames state might cause more lift, that will change the AoA that next frame will decrease lift, again changing AoA that in tur again increase lift. Can be tuned pretty well with all variables in place but woth noting as it will not fit every game. 
+
+### Setting correct values
+
+Setting a low speed limit and high max thrust will result in high drag coefficient, that in tutn will lower dive speed and make speed variance much smaller. Generally keeping the thrust to weight ratio below 1 is a good idea. Will also result in stalls which are realistic and fun when in the right spot. 
+
+Some drag values cause extreme occilation as mentioned, but some values have been known to compleatly break the game, fixes have been made and we cannot replicate the results so hopefully this is fixed.
 
