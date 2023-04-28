@@ -6,7 +6,7 @@ Simple Flight Model for games, here implemented in Unity but applicable to other
 
 Since this is a simplified flight model some real world elements will be ignored and/or assumed to be a certain value. If you want a perfectly realistic model this is not it. Other simplified models also exist. The balance of realism, performance and game feel needs to be balanced and that is up to the game maker to find.
 
-### Wordlist:
+### Wordlist
 
 * Pitch: The angle of the aircraft around its right axis, often the x component.
 * Yaw: The angle of the aircraft around its up axis, often the y component.
@@ -24,7 +24,7 @@ In Unity we will represent the aircraft with a rigidbody, a cool mesh to see it 
 
 Anyway: When flying there are 4 forces acting on the airframe; thrust, lift, gravity and drag. But before we compute them we need some information about the aircrafts state, like velocity and angle of attack. 
 
-### Computing the state of the aircraft:
+### Computing the state of the aircraft
 First we compute the velocities, linear and angular, in local space, i.e. in relation to the aircraft. We do this by computing the Quaternion inverse of the aircraft rotation then simply multiplying the velocity and angular velocity of the rigidbody.
 
 Then to compute the angle of attack we do some simple trigonometry on the local velocity using the atan2 call available in most math libraries. 
