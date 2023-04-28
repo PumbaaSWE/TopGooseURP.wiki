@@ -29,61 +29,68 @@ How does it compute the impact location and time?
 We know some details already, lets list them:
 $P_T$ is position of the target, $v_T$ is the velocity of the target, $P_P$ is the position of the projectile. We also know the speed of the projectile but not the direction, i.e. we know  $\lvert v_P \rvert$ but not $v_P$, the velocity vector of the projectile.
 
-Let $P(t)$ be location of impact at time $t$, $t$ will be the time to impact.
+Let $P(t)$ be location of impact at time $t$, thus $t$ will be the time to impact.
 
 Impact occure when $P_T + v_Tt = P_P + v_Pt$ so we move it all to one side
 
-$P_T - P_P + v_Tt - v_Pt = 0$
+$$P_T - P_P + v_Tt - v_Pt = 0$$
 
 We let $P_T - P_P = \overline{s}$ and break out $t$
 
+$$\overline{s} + t(v_T - v_P) = 0$$
 
-$\overline{s} + t(v_T - v_P) = 0 $ 
+As our expression currently contain $v_P$ that is unknown we need to do something about that.
+Now, there is a formula regarding dot-products that say
 
-$(\overline{s} + t(v_T + v_P)) \cdot (\overline{s} + t(v_T - v_P)) = 0 \implies $ 
+$$(\overline{a} + \overline{b}) \cdot (\overline{a} - \overline{b})  = |a|^2 - |b|^2$$
 
-Now; there is a rule regarding dot-products that say  $(\overline{a} + \overline{b}) \cdot (\overline{a} - \overline{b})  = |a|^2 - |b|^2$ so we use that in our simplification
+We do have $(v_T - v_P)$ so we could try multipling both sides with $(\overline{s} + t(v_T + v_P))$ to achive the $|v_P|$ we do have!
+ 
+$$(\overline{s} + t(v_T + v_P)) \cdot (\overline{s} + t(v_T - v_P)) = 0 \implies $$
 
-$(\overline{s}  \cdot \overline{s} + t(v_T + v_P) \cdot \overline{s} + t(v_T - v_P) \cdot \overline{s} + t^2(|v_T|^2 - |v_P|^2)$ 
+$$\overline{s}  \cdot \overline{s} + t(v_T + v_P) \cdot \overline{s} + t(v_T - v_P) \cdot \overline{s} + t^2(|v_T|^2 - |v_P|^2) = 0 \implies $$
 
-$(\overline{s}  \cdot \overline{s} + t(v_T + v_P + v_T - v_P) \cdot \overline{s} + t^2(|v_T|^2 - |v_P|^2) = 0$ simplify: $v_P$ cancels out!
+$$\overline{s}  \cdot \overline{s} + t(v_T + v_P + v_T - v_P) \cdot \overline{s} + t^2(|v_T|^2 - |v_P|^2) = 0 $$ 
 
-$(\overline{s}  \cdot \overline{s} + 2t(v_T \cdot \overline{s}) + t^2(|v_T|^2 - |v_P|^2) = 0$, replace some terms
+The last line is just there to illustrate that the unknown term $v_P$ cancels out leving us with a quite pleasant expression
 
-$a = |v_T|^2-|v_P|^2, \space \space   b= 2(v_T \cdot \overline{s}), \space \space   c = \overline{s}  \cdot \overline{s}$
+$$\overline{s}  \cdot \overline{s} + 2t(v_T \cdot \overline{s}) + t^2(|v_T|^2 - |v_P|^2) = 0$$
 
-We can now use the quadratic formula:
+If we now replace some terms
 
-$at^2 + b t + c = 0 \implies t = {-b \pm \sqrt{b^2-4ac} \over 2a}$
+$$a = |v_T|^2-|v_P|^2, \space \space   b= 2(v_T \cdot \overline{s}), \space \space   c = \overline{s}  \cdot \overline{s}$$
+
+We can see a familiar formula, the quadratic formula, take shape
+
+$$at^2 + b t + c = 0 \implies t = {-b \pm \sqrt{b^2-4ac} \over 2a}$$
+
+We now have the discriminant $d = b^2-4ac$ and if  $d < 0$  no impact can occur. The case $d = 0$ is ignored due to floating point inaccuracies causing some unwanted results. This mean a few false negatives and will report no impact on some cases where it could occur, however this is for a game and fast stable results are preferred.
+
+$$p = {-b \over 2a}  \text{ and } q = {\sqrt{d} \over 2a} \implies $$
 
 $$
-\begin{multline}
-\shoveleft{\text{Discriminant: } d = b^2-4ac, \space d < 0 \implies \text{no impact}}
-\end{multline}
-$$
-
-$$
-\begin{multline}
-\shoveleft{
-p = {-b \over 2a}, \space q = {\sqrt{d} \over 2a} \implies}
-\end{multline}
-$$
-
-$$
-\begin{multline}
-\shoveleft{
 \begin{cases}
 t_1 = p - q \\
 t_2 = p + q \\
-\end{cases}}
-\end{multline}
+\end{cases}
 $$
 
 $$
-\begin{multline}
-\shoveleft{
-\text{ if }t_1 > t_2 \text{ and } t_2 > 0 \text{ then } t = t_2, \text{ else }  t = t_1}
-\end{multline}
+t =
+\begin{cases}
+\text{ if }t_1 > t_2 \text{ and } t_2 > 0 \text{ then } t_2 \\
+\text{ else } t_1
+\end{cases}
 $$
+
+We select the smallest positive $t$ as we want the soonest impact possible, and now as we have $t$ computing the impact point is quite trivial 
+
+$$ P(t) = P_T + v_Tt $$
+
+Note that we still do not have $v_P$, we have to compute that from $P(t)$ and $P_P$. Can be done as follows:
+
+$$v_P = {P(t) - P_P \over |P(t) - P_P| } |v_P| $$
+
+In words, normalize the vector to impact from projectile position and multiply with the projectile speed.
 
  
