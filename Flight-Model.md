@@ -20,7 +20,7 @@ Since this is a simplified flight model some real world elements will be ignored
 
 ### Setup
 
-In Unity we will represent the aircraft with a rigidbody, a cool mesh to see it with a fitting collider. Then we’ll add some scripts.
+In Unity we will represent the aircraft with a rigidbody, a cool mesh to see it and with a fitting collider. Then we’ll add some scripts.
 
 Anyway: When flying there are 4 forces acting on the airframe; thrust, lift, gravity and drag. But before we compute them we need some information about the aircrafts state, like velocity and angle of attack. 
 
@@ -138,7 +138,7 @@ More of an acceleration than a force, applied downwards in this implementation a
 
 ## What did we miss?
 
-That is all the forces done, there still is the issue of steering.
+That is all the forces done, there still is the lack of steering and the game loop with related issues.
 
 ### Steering
 The control input by the player will be a three dimensional vector with each element representing the three axes of rotation, pitch, yaw and roll, in that order. 
