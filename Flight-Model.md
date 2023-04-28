@@ -145,7 +145,7 @@ The control input by the player will be a three dimensional vector with each ele
 
 To modulate the power based on the velocity of the aircraft we have a curve. Very high or very low speeds may lower the turning speed of the aircraft. 
 
-We’ll also have a fixed three dimensional vector determining the torn speeds in each axis, maybe a fast roll but slow yaw or anything you want. The resulting vector will apply rotational velocity directly to the rigidbody. 
+We’ll also have a fixed three dimensional vector determining the turn speeds on each axis, maybe a fast roll but slow yaw or anything you want. The resulting vector will apply rotational velocity directly to the rigidbody. 
 
 We do this because applying forces around the rigidbody depending on where the steering surfaces are located is much harder to get stable and requires more computations, this model aims to be simple. We can now also focus on other stuff rather than correctly placing airfoils and other doodads. 
 
