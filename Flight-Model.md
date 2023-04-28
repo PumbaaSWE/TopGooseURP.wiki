@@ -68,16 +68,30 @@ We do not know acceleration, only the max thrust in newtons.
 
 Interestingly enough this makes the computations easier because:
 
-$$ F = m a  \implies a = F \over m $$
+$$ F = m a  \implies a = {F \over m} $$
 
-where $F$ is max thrust
-mass will cancel and thus we can break out the Cd as the coefficient we want to have a certain max speed at level flight going straight forward:
+where 
+* $F$ is max thrust
 
-v=2FCd v2=2FCd Cdv2=2F Cd=2Fv2 
+$$ v_t = \sqrt{ {2 m {F \over m} \over C_d} } $$
 
-remembering that our drag equation includes a 12 we can drop that and the 2 in our formula for computing the drag coefficient. as they'll cancel out anyway, leaving us with the final formula for drag coefficient:
-Cd=Fv2
-Computing Cd will only be done once at start. Or in case max thrust is changed for some reason.
+mass will cancel and thus we can break out the $C_d$ as the coefficient we want to have a certain max speed at level flight going straight forward:
+
+
+
+$$ v_t = \sqrt{ {2 F \over C_d} } \implies $$
+
+$$ v_t^2 =  {2 F \over C_d}  \implies $$
+
+$$ v_t^2 C_d =  2 F \implies$$
+
+$$ C_d =  {2 F \over v_t^2} $$
+
+remembering that our drag equation includes a ${1 \over 2}$ we can drop that and the $2$ in our formula for computing the drag coefficient. as they'll cancel out anyway, leaving us with the final formula for drag coefficient:
+
+$$ C_d =  {F \over v_t^2} $$
+
+Computing $C_d$ will only be done once at start. Or in case max thrust is changed for some reason.
 
 We are not done with drag yet as angular drag also exists, this will be done in two steps. The first is the most important to not spin out of control, the second is a choice of the developer if they want it, we’ll take that later. 
 
@@ -87,8 +101,10 @@ To compute rotational force, properly called torque, we need to do a lot of simp
 
 Fav=av2-av
 
+$$ F_{av} = \lvert a_v \lvert ^2 *- \hat{ a_v }  $$
+
 where
-av is the local angular velocity of the body and av is the same but normalized.
+$a_v$ is the local angular velocity of the body and $\hat{ a_v }$ is the same but normalized.
 The resulting vector Fav is then blended with the angular drag power vector with element wise multiplication and applied to the rigidbody as rotational acceleration.
 
 The second part of angular drag, if one wishes, is the fact that certain parts of the aircraft are less “draggy” than others making it point in a certain direction when falling. 
